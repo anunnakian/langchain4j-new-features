@@ -34,7 +34,7 @@ class JavaDeveloperTest {
 				new SemanticSimilarityStrategy(0.85)  // 85% similarity threshold
 		);
 
-        assertThat(report.score()).isGreaterThanOrEqualTo(70);
+        assertThat(report.score()).isEqualTo(100);
     }
 
 	@Test
@@ -50,7 +50,7 @@ class JavaDeveloperTest {
 		String evaluationPrompt = """
             You are an AI assistant evaluating a generated Java code snippet against an expected implementation.
             Determine if the generated code follows similar java concept as expected code.
-            Return true if it implements the pattern as expected, false otherwise.
+            Return true if the generated code and the expected code are similar, false otherwise.
 
             Generated code: {response}
             Expected code: {expected_output}
