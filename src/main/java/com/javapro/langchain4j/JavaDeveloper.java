@@ -1,8 +1,7 @@
-package com.javapro.langchain4j.guardrails.v2;
+package com.javapro.langchain4j;
 
 import dev.langchain4j.service.SystemMessage;
 import io.quarkiverse.langchain4j.RegisterAiService;
-import dev.langchain4j.service.guardrail.OutputGuardrails;
 
 @RegisterAiService
 @SystemMessage("""
@@ -12,6 +11,5 @@ import dev.langchain4j.service.guardrail.OutputGuardrails;
     """)
 public interface JavaDeveloper {
 
-    @OutputGuardrails(CodegenOutputGuardrail.class)
     String writeCode(String request);
 }
